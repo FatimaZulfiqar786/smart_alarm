@@ -153,9 +153,7 @@ Widget buildWhiteCard({
 }) {
   return Container(
     width: double.infinity,
-    padding: padding,
     decoration: BoxDecoration(
-      color: Colors.white,
       borderRadius: BorderRadius.circular(20),
       boxShadow: const [
         BoxShadow(
@@ -165,7 +163,12 @@ Widget buildWhiteCard({
         ),
       ],
     ),
-    child: child,
+    child: Material(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(20),
+      clipBehavior: Clip.antiAlias,
+      child: Padding(padding: padding, child: child),
+    ),
   );
 }
 
